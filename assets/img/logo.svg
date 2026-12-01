@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" role="img" aria-label="GURMAD Pest Control &amp; Cleaning Services">
+  <defs>
+    <linearGradient id="gl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16704A"/>
+      <stop offset="1" stop-color="#0B3D29"/>
+    </linearGradient>
+    <linearGradient id="gl-leaf" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B9EB8F"/>
+      <stop offset="1" stop-color="#7CCB5A"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#gl-bg)"/>
+  <path d="M26 56 L60 26 L94 56" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78.38 58.57 A24 24 0 1 0 84 74" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M86 74 C80 62 68 62 59 72 C68 81 80 83 86 74 Z" fill="url(#gl-leaf)"/>
+  <path d="M84 74 C76 72 68 72 61 72.5" fill="none" stroke="#0B3D29" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="144" y="68" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="54" letter-spacing="5" fill="#0B2545">GURMAD</text>
+  <text x="146" y="98" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="14" textLength="296" lengthAdjust="spacing" fill="#16704A">PEST CONTROL &amp; CLEANING SERVICES</text>
+</svg>
