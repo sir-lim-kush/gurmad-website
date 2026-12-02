@@ -184,7 +184,7 @@ window.GURMAD = {
               '<option value="" data-en="— Choose a service —">— Dooro adeeg —</option>' +
               '<optgroup label="Xakameynta Cayayaanka" data-en-label="Pest Control">' +
                 '<option value="pest-cockroach" data-en="Cockroaches">Baranbaro</option>' +
-                '<option value="pest-bedbug" data-en="Bedbugs">Kudkud</option>' +
+                '<option value="pest-bedbug" data-en="Bedbugs">Dhilqo</option>' +
                 '<option value="pest-mosquito" data-en="Mosquitoes">Kaneeco</option>' +
                 '<option value="pest-ant" data-en="Ants">Qudhaanjo</option>' +
                 '<option value="pest-termite" data-en="Termites">Aboor</option>' +
