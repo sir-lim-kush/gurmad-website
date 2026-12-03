@@ -8,12 +8,30 @@ window.GURMAD = {
   phones: [
     { display: "+252 61 557 1244", intl: "252615571244", call: true },   // calls + WhatsApp
     { display: "+252 77 211 0942", intl: "252772110942", call: false }   // WhatsApp only (no calls)
-  ]
+  ],
+  // Leave a URL empty ("") to show it as "coming soon".
+  social: {
+    facebook: "",
+    tiktok: "https://www.tiktok.com/@gurmad252",
+    tiktokHandle: "@gurmad252",
+    email: "gurmad.so@gmail.com"
+  }
 };
 
 (function () {
   "use strict";
   var P = window.GURMAD.phones;
+  var S = window.GURMAD.social || {};
+  // Social link for topbar: real link if set, otherwise a dimmed "coming soon" icon.
+  function topSocial(key, name) {
+    return S[key] ? '<a href="' + S[key] + '" target="_blank" rel="noopener" title="' + name + '" aria-label="GURMAD ' + name + '">' + ic(key) + '</a>'
+                  : '<span class="is-soon" title="' + name + ' — dhawaan">' + ic(key) + '</span>';
+  }
+  // Social card for contact section.
+  function card(key, icon, label, value, href) {
+    if (!href) return '<div class="social">' + ic(icon) + label + '<span class="badge badge--soon" data-en="Coming soon">Dhawaan</span></div>';
+    return '<a class="social social--link" href="' + href + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + ic(icon) + label + '<span class="social__val">' + value + '</span></a>';
+  }
   var page = document.body.getAttribute("data-page") || "";
 
   /* ---------- Icon sprite ---------- */
@@ -78,9 +96,10 @@ window.GURMAD = {
       '</span>' +
       '<button type="button" class="topbar__wa" data-pick="wa">' + ic("wa") + '<span data-en="Chat on WhatsApp">WhatsApp nagala soo xiriir</span></button>' +
     '</span>' +
-    '<span class="topbar__social" aria-label="Baraha bulshada — dhawaan" data-en-aria="Social media — coming soon">' +
-      '<span title="Facebook — dhawaan">' + ic("facebook") + '</span>' +
-      '<span title="TikTok — dhawaan">' + ic("tiktok") + '</span>' +
+    '<span class="topbar__social">' +
+      (S.email ? '<a href="mailto:' + S.email + '" class="topbar__mail" title="' + S.email + '">' + ic("mail") + '<span>' + S.email + '</span></a>' : '') +
+      topSocial("facebook", "Facebook") +
+      topSocial("tiktok", "TikTok") +
     '</span>' +
   '</div></div>' +
   '<header class="header"><div class="container">' +
@@ -138,7 +157,11 @@ window.GURMAD = {
         P.map(function (p) {
           return '<li class="footer__num">' + (p.call ? '<a href="tel:+' + p.intl + '">' + p.display + '</a>' : '<span>' + p.display + ' <small data-en="(WhatsApp only)">(WhatsApp keliya)</small></span>') + '<a class="wa" href="https://wa.me/' + p.intl + '" target="_blank" rel="noopener" aria-label="WhatsApp ' + p.display + '">' + ic("wa") + '</a></li>';
         }).join("") +
-        '<li><span data-en="Facebook · TikTok · Email — coming soon">Facebook · TikTok · Iimayl — dhawaan</span></li>' +
+        (S.email ? '<li class="footer__num"><a href="mailto:' + S.email + '">' + S.email + '</a></li>' : '') +
+        '<li class="footer__social">' +
+          (S.facebook ? '<a href="' + S.facebook + '" target="_blank" rel="noopener" aria-label="Facebook">' + ic("facebook") + '</a>' : '') +
+          (S.tiktok ? '<a href="' + S.tiktok + '" target="_blank" rel="noopener" aria-label="TikTok">' + ic("tiktok") + '</a>' : '') +
+        '</li>' +
       '</ul></div>' +
     '</div>' +
     '<div class="footer__bottom"><span>&copy; ' + year + ' GURMAD — <span data-en="Pest Control &amp; Cleaning Services">Xakameynta Cayayaanka &amp; Adeegyada Nadaafadda</span>.</span><span data-en="All rights reserved.">Xuquuqda oo dhan way xifdisan tahay.</span></div>' +
@@ -165,9 +188,9 @@ window.GURMAD = {
         }).join("") +
       '</div>' +
       '<div class="socials">' +
-        '<div class="social">' + ic("facebook") + '<span>Facebook</span><span class="badge badge--soon" data-en="Coming soon">Dhawaan</span></div>' +
-        '<div class="social">' + ic("tiktok") + '<span>TikTok</span><span class="badge badge--soon" data-en="Coming soon">Dhawaan</span></div>' +
-        '<div class="social">' + ic("mail") + '<span data-en="Company email">Iimaylka shirkadda</span><span class="badge badge--soon" data-en="Coming soon">Dhawaan</span></div>' +
+        card("email", "mail", '<span data-en="Email">Iimayl</span>', S.email, S.email ? "mailto:" + S.email : "") +
+        card("tiktok", "tiktok", '<span>TikTok</span>', S.tiktokHandle || "TikTok", S.tiktok) +
+        card("facebook", "facebook", '<span>Facebook</span>', "GURMAD", S.facebook) +
       '</div>' +
     '</div>' +
     '<div class="form-card reveal">' +
