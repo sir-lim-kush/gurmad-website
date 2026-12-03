@@ -11,7 +11,7 @@ window.GURMAD = {
   ],
   // Leave a URL empty ("") to show it as "coming soon".
   social: {
-    facebook: "https://www.facebook.com/profile.php?id=61596923981419",
+    facebook: "https://www.facebook.com/gurmad.so",
     tiktok: "https://www.tiktok.com/@gurmad252",
     tiktokHandle: "@gurmad252",
     email: "gurmad.so@gmail.com"
