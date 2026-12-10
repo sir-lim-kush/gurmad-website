@@ -339,6 +339,9 @@ p { margin: 0 0 1em; }
 .topbar__social .is-soon { opacity: .45; }
 .topbar__social a:hover { opacity: 1; color: #FFC531; }
 .footer__social { display: flex; gap: 12px; }
+.footer__loc { display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+.footer__loc .ic { width: 16px; height: 16px; flex: none; margin-top: 3px; color: #FFC531; }
+.social--loc .social__val { color: var(--ink); }
 .footer__social a { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; }
 .footer__social a:hover { background: #FFC531; color: #0B3D29; }
 .footer__social .ic { width: 18px; height: 18px; }

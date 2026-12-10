@@ -9,6 +9,7 @@ window.GURMAD = {
     { display: "+252 61 557 1244", intl: "252615571244", call: true },   // calls + WhatsApp
     { display: "+252 77 211 0942", intl: "252772110942", call: false }   // WhatsApp only (no calls)
   ],
+  location: { so: "Adan Ade Airport | Parking, Muqdisho", en: "Adan Ade Airport | Parking, Mogadishu" },
   // Leave a URL empty ("") to show it as "coming soon".
   social: {
     facebook: "https://www.facebook.com/gurmad.so",
@@ -22,6 +23,8 @@ window.GURMAD = {
   "use strict";
   var P = window.GURMAD.phones;
   var S = window.GURMAD.social || {};
+  var L = window.GURMAD.location;
+  var locSpan = L ? '<span data-en="' + L.en + '">' + L.so + '</span>' : '';
   // Social link for topbar: real link if set, otherwise a dimmed "coming soon" icon.
   function topSocial(key, name) {
     return S[key] ? '<a href="' + S[key] + '" target="_blank" rel="noopener" title="' + name + '" aria-label="GURMAD ' + name + '">' + ic(key) + '</a>'
@@ -158,6 +161,7 @@ window.GURMAD = {
           return '<li class="footer__num">' + (p.call ? '<a href="tel:+' + p.intl + '">' + p.display + '</a>' : '<span>' + p.display + ' <small data-en="(WhatsApp only)">(WhatsApp keliya)</small></span>') + '<a class="wa" href="https://wa.me/' + p.intl + '" target="_blank" rel="noopener" aria-label="WhatsApp ' + p.display + '">' + ic("wa") + '</a></li>';
         }).join("") +
         (S.email ? '<li class="footer__num"><a href="mailto:' + S.email + '">' + S.email + '</a></li>' : '') +
+        (L ? '<li class="footer__loc">' + ic("pin") + locSpan + '</li>' : '') +
         '<li class="footer__social">' +
           (S.facebook ? '<a href="' + S.facebook + '" target="_blank" rel="noopener" aria-label="Facebook">' + ic("facebook") + '</a>' : '') +
           (S.tiktok ? '<a href="' + S.tiktok + '" target="_blank" rel="noopener" aria-label="TikTok">' + ic("tiktok") + '</a>' : '') +
@@ -188,6 +192,7 @@ window.GURMAD = {
         }).join("") +
       '</div>' +
       '<div class="socials">' +
+        (L ? '<div class="social social--loc">' + ic("pin") + '<span data-en="Location">Goobta</span><span class="social__val">' + locSpan + '</span></div>' : '') +
         card("email", "mail", '<span data-en="Email">Iimayl</span>', S.email, S.email ? "mailto:" + S.email : "") +
         card("tiktok", "tiktok", '<span>TikTok</span>', S.tiktokHandle || "TikTok", S.tiktok) +
         card("facebook", "facebook", '<span>Facebook</span>', "GURMAD", S.facebook) +
